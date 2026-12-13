@@ -47,3 +47,7 @@ tinySearch is maintained by tinyApps. The native client uses Apple SwiftUI and A
 The app has no camera, microphone, contacts, or location features. The Mac client uses the clipboard to copy a selected magnet or add one already copied. When you submit a search, the service sends that query to the selected public indexes. If you connect a compatible transfer service, it can read and change that service's queue and download files. P2P transfers may upload pieces to other peers; use them only for content you are permitted to share.
 
 The package contains no host configuration, credentials, history, transfer database, or bundled Transmission binary. Optional host integrations are disabled by default.
+
+## Authorship and rights
+
+Original project code by [Edwin Novak](https://github.com/edwin0912-00). Publication grants no additional license to reuse, modify or redistribute this work. Existing licenses, contributor rights and third-party notices remain in effect.
