@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tinySearch queue animation</title>
+<style>
+  :root { color-scheme: dark; font: 15px -apple-system, BlinkMacSystemFont, sans-serif; background:#1d1d1f; color:#eee }
+  body { margin:0; display:grid; min-height:100vh; place-items:center }
+  main { width:min(680px, calc(100vw - 48px)); padding:24px; border-radius:16px; background:#28282a }
+  h1 { margin:0 0 24px; font-size:19px }
+  article { padding:16px 0; border-top:1px solid #49494b }
+  .row { display:flex; justify-content:space-between; gap:12px }
+  .meter { height:10px; border-radius:8px; background:#414144; margin:14px 0 8px; overflow:hidden }
+  .fill { height:100%; width:64%; border-radius:8px; background:#d8d8dc; animation:progress 8s ease-in-out infinite alternate }
+  .paused .fill { width:38%; animation:none }
+  .done .fill { width:100%; animation:none }
+  small { color:#a5a5aa }
+  .pulse { animation:pulse 1.4s ease-in-out infinite }
+  @keyframes progress { from { width:46% } to { width:88% } }
+  @keyframes pulse { 50% { opacity:.45 } }
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none !important } }
+</style>
+<main>
+  <h1>tinySearch · Downloads</h1>
+  <article><div class="row"><b>Summer in the Pyrenees</b><small class="pulse">Downloading</small></div><div class="meter"><div class="fill"></div></div><small>64% · 5.2 MB/s</small></article>
+  <article class="paused"><div class="row"><b>Field Recordings · Forest</b><small>Paused</small></div><div class="meter"><div class="fill"></div></div><small>38% · 204 MB</small></article>
+  <article class="done"><div class="row"><b>Open Studio · Session 02</b><small>Complete</small></div><div class="meter"><div class="fill"></div></div><small>977 MB</small></article>
+  <small>Illustrative animation using synthetic sample data.</small>
+</main>
