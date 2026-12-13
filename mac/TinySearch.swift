@@ -579,7 +579,7 @@ struct Panel: View {
     chk(m.server != nil, "GET server -> \(m.server?.name ?? "nil") tv=\(m.server?.tv == true) peers=\((m.server?.peers ?? []).map(\.name)) public=\(m.server?.public_url ?? "-")")
     chk(m.torrentsLoaded, "GET torrents -> \(m.torrents.count) rows \(m.torrents.map { "\($0.id)/\($0.engine)/\($0.state)/\(Int($0.progress * 100))%" }) err='\(m.torrentsErr)'")
     chk(m.client != nil, "GET client -> alt_speed=\(m.client?.alt_speed == true) free_gb=\(m.client?.free_gb ?? -1)")
-    chk(apiURL("https://h.ts.net:8444")?.absoluteString == "https://h.ts.net:8444/api/" && apiURL("http://127.0.0.1:8896/api/")?.absoluteString == "http://127.0.0.1:8896/api/" && apiURL("") == nil,
+    chk(apiURL("https://search.example:8896")?.absoluteString == "https://search.example:8896/api/" && apiURL("http://127.0.0.1:8896/api/")?.absoluteString == "http://127.0.0.1:8896/api/" && apiURL("") == nil,
         "apiURL: server url -> <url>/api/, api url unchanged, empty -> nil")
     chk(enc("tr:12") == "tr%3A12" && enc("tv:" + String(repeating: "a", count: 40)).hasPrefix("tv%3Aaaaa"), "enc: ids go into the path as tr%3A12 / tv%3A<hash>")
     if let t = m.torrents.first(where: { $0.engine == "transmission" }) {

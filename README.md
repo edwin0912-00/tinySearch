@@ -44,7 +44,7 @@ All service tests use synthetic fixtures and loopback only. They do not contact 
 
 tinySearch is maintained by tinyApps. The native client uses Apple SwiftUI and AppKit; the service uses the Python standard library. The included queue screenshot is a real tinySearch capture with synthetic sample values; the diagnostic image is from the isolated fixture check.
 
-The app has no camera, microphone, contacts, or location features. The Mac client uses the clipboard to copy a selected magnet or add one already copied. When you submit a search, the service sends that query to the selected public indexes. If you connect a compatible transfer service, it can read and change that service's queue and download files. P2P transfers may upload pieces to other peers; use them only for content you are permitted to share.
+The app has no camera, microphone, contacts, or location features. The Mac client uses the clipboard to copy a selected magnet or add one already copied. When you submit a search, the service sends that query to the selected public indexes. If you connect a compatible transfer service, it can read and change that service's queue and download files. This is a free client for home use only, on a non-commercial basis. P2P transfers may upload pieces to other peers; use them only for content you are permitted to share. See [source adapters and terms](docs/SOURCES.md) for the complete index and tracker list.
 
 The package contains no host configuration, credentials, history, transfer database, or bundled Transmission binary. Optional host integrations are disabled by default.
 

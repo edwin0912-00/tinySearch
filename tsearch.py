@@ -49,8 +49,8 @@ def row(title, size, seeds, peers, tracker, magnet, **extra):
 
 def describe(title, size, mins=120):
     """What the release is, read from its name (release metadata derived from its name).
-    Hisense 55A56E plays H.264 and HEVC incl. 10-bit HDR10 up to ~36 Mbit/s without re-encoding; Dolby Vision
-    profile 5 has no HDR10 base and shows purple-green on it."""
+    Typical 4K televisions support H.264 and HEVC, including 10-bit HDR10, up to about 36 Mbit/s without
+    re-encoding. Dolby Vision profile 5 has no HDR10 base and may display with incorrect colors on them."""
     s = ' ' + (title or '').lower() + ' '
     codec = 'av1' if re.search(r'\bav1\b', s) else 'vp9' if re.search(r'\bvp9\b', s) else \
         'hevc' if re.search(r'hevc|h\.?265|x265', s) else 'avc' if re.search(r'\bavc\b|h\.?264|x264', s) else ''
