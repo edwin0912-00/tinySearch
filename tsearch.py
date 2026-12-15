@@ -204,7 +204,7 @@ def bt4g(q, orig):   # DHT search engine; RSS has no seeders, so these rows sort
 
 
 def translate(q, pair='en|ru'):
-    """Free MyMemory API (no key): a book or film known only by its Russian title on RuTracker."""
+    """Free MyMemory API (no key): translate a title when querying localized catalog listings."""
     d = http('https://api.mymemory.translated.net/get?' + urllib.parse.urlencode({'q': q, 'langpair': pair}), timeout=10)
     t = html.unescape((d.get('responseData') or {}).get('translatedText') or '')
     return t if t and t.lower() != q.lower() and 'MYMEMORY' not in t.upper() else ''
@@ -228,7 +228,7 @@ def resolve(url):
 SOURCES = {'jacred': jacred, 'apibay': apibay, 'knaben': knaben, 'torrentscsv': torrentscsv}
 
 
-def grade(r):   # release quality colours: green >= 20 seeders, yellow >= 5, red below; mazepa shows only its own seeders
+def grade(r):   # release quality colours: green >= 20 seeders, yellow >= 5, red below; mazepa reports only its own seeders, so its rows stay neutral below 20
     s = r['seeds']
     return 'u' if r['tracker'] == 'mazepa' and s < 20 else 'g' if s >= 20 else 'y' if s >= 5 else 'r'
 

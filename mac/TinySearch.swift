@@ -7,7 +7,7 @@ import Combine
 let defaultAPI = "http://127.0.0.1:8896/api/"
 
 func argValue(_ k: String) -> String? { let a = CommandLine.arguments; guard let i = a.firstIndex(of: k), a.count > i + 1 else { return nil }; return a[i + 1] }
-// "https://host:8444", "https://host:8444/" or "https://host:8444/api/" -> https://host:8444/api/ (the base every request is built on)
+// "https://search.example:8896", "https://search.example:8896/" or "https://search.example:8896/api/" -> https://search.example:8896/api/ (the base every request is built on)
 func apiURL(_ s: String) -> URL? {
     var u = s.trimmingCharacters(in: .whitespacesAndNewlines); guard !u.isEmpty else { return nil }
     while u.hasSuffix("/") { u.removeLast() }
@@ -553,7 +553,7 @@ struct Panel: View {
     }
 }
 
-// MARK: debug keys (like tinyTV --watch)
+// MARK: debug keys
 // --shot out.png "query" [--tv] [--tab 1] [--files] [--delete]: opens the panel in a window, searches, saves the window as PNG, quits.
 // --selftest: runs the model's own requests against the server (read-only; the one write goes to a torrent id nobody has) and prints PASS/FAIL.
 @MainActor func debugRun(_ m: Model) {

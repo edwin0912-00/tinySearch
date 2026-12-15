@@ -40,8 +40,8 @@ CORE_COVERS = ('jacred', 'apibay', 'knaben')
 
 
 def core_search(j):
-    """The film lists or the free-text search of the tinyTV core on this host (see CORE_COVERS): rows as tsearch.row makes them, marked `vetted` (the core's filter
-    has seen them). A refusal of the core or of an index is an error with its reason, never an empty list."""
+    """Film or free-text search via the optional compatible core API on this host (see CORE_COVERS): rows as tsearch.row makes them, marked `vetted`
+    (filtered by the core). A refusal of the core or of an index is an error with its reason, never an empty list."""
     if not CORE: raise RuntimeError('на цьому сервері немає ядра tinyTV')
     if j['film']: d = post(CORE + '/api/kino/torrents', {'title': j['q'], 'original': j['orig'], 'imdb': j.get('imdb', ''), 'year': j.get('year', 0)}, timeout=100)
     else: d = post(CORE + '/api/kino/torrents/any', {'q': j['q']}, timeout=100)
@@ -167,7 +167,7 @@ def create(b):
     if not q: return {'error': 'Порожній запит'}
     srcs = [s for s in (b.get('sources') or DEFAULT) if s in SOURCES]
     if b.get('imdb') or re.search(r'tt\d{5,9}', q): srcs.append('eztv')
-    if CORE:   # the core's search stands for jac.red, RuTracker, The Pirate Bay and Knaben (see CORE_COVERS)
+    if CORE:   # the optional compatible core API covers CORE_COVERS when configured
         if any(s in CORE_COVERS for s in srcs) and 'core' not in srcs: srcs.insert(0, 'core')
         srcs = [s for s in srcs if s not in CORE_COVERS]
     else: srcs = [s for s in srcs if s != 'core']   # no core on this host: the four are asked here
@@ -207,7 +207,7 @@ def trerr():
 
 
 def tv_peer():
-    """The tinySearch of another host, asked to play on its TV when this host has no tinyTV core (spec: errors)."""
+    """Another tinySearch peer configured to play on its TV when this host has no optional external core."""
     return next((p['url'].rstrip('/') for p in CFG['peers'] if isinstance(p, dict) and p.get('url')), '')
 
 
@@ -438,7 +438,7 @@ def configure(path=None):
     CLIENT = torrents.Client(CFG)
     SVC.update(client=CLIENT, link=CFG['public_url'])
     DEFAULT[:] = BASE_DEFAULT
-    if CORE:   # the core on this host asks jac.red, RuTracker, The Pirate Bay and Knaben once, with one filter: here they are one source
+    if CORE:   # the optional compatible core API queries its covered indexes once with one filter: here they are one source
         DEFAULT[:] = ['core'] + [s for s in BASE_DEFAULT if s not in CORE_COVERS]
         return
 

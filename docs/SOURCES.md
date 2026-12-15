@@ -32,4 +32,9 @@ Magnets composed by the adapters may include these UDP announce trackers:
 - tracker.opentrackr.org:1337
 - open.stealth.si:80
 
-Provider-supplied magnets can contain additional trackers. The optional configured catalog-service adapter is separate from the public index list above.
+Provider-supplied magnets can contain additional trackers.
+
+## Optional external APIs
+
+- **Configured catalog and playback service (`core`, `engine`, `peers` in `config.json`)**: Disabled by default (`null` / `[]` in `hostcfg.py`). When configured, `searchd.py` and `tsearch.py` forward optional catalog search (`/api/kino/torrents`, `/api/kino/names`, `/api/kino/rt/magnet`), playback/inbox actions (`/api/kino/torrent/use`, `/api/kino/inbox`), or stream-engine calls (`engine`) to that external service API.
+- **Title translation helper (`translate` in `tsearch.py`)**: Queries `https://api.mymemory.translated.net/get` only when called directly; `searchd.py` does not invoke it.
